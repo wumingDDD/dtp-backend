@@ -47,7 +47,7 @@ public class ScheduledMonitor {
         //创建定时任务，每隔一段时间执行一次监控输出
         scheduler.scheduleAtFixedRate(() -> {
             System.out.println(monitor.getReport());
-            log.info("---");
+            System.out.println("---");
         }, 0, interval, TimeUnit.SECONDS);
     }
 

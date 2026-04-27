@@ -35,6 +35,10 @@ public class DynamicThreadPoolProcessor {
             for (Field field : clazz.getDeclaredFields()) {
                 if (field.isAnnotationPresent(DynamicThreadPool.class)) {
                     DynamicThreadPool annotation = field.getAnnotation(DynamicThreadPool.class);
+
+
+
+
                     com.dtp.starter.core.DynamicThreadPool pool = registry.register(
                             annotation.name(),
                             annotation.corePoolSize(),

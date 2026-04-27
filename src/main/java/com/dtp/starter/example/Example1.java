@@ -1,6 +1,7 @@
 package com.dtp.starter.example;
 
 import com.dtp.starter.annotation.DynamicThreadPool;
+import lombok.Setter;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.stereotype.Component;
 
@@ -9,6 +10,7 @@ import java.time.LocalDate;
 /**
  * 通过注解方式使用动态线程池
  */
+@Setter
 @Component
 public class Example1 {
 
@@ -52,4 +54,5 @@ public class Example1 {
         orderPool.setCorePoolSize(8);
         System.out.println("调整后: " + orderPool.getStats());
     }
+
 }

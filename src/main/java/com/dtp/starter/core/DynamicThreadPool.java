@@ -134,6 +134,10 @@ public class DynamicThreadPool {
         return taskCount.get();
     }
 
+    public String getName() {
+        return name;
+    }
+
     /**
      * 打印状态信息
      *

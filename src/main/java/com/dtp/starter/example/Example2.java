@@ -9,8 +9,8 @@ import java.time.LocalDate;
 
 @Component
 public class Example2 {
-    @DynamicThreadPool(name = "orderPool",corePoolSize = 5,maximumPoolSize = 10,queueCapacity = 20)
-    private com.dtp.starter.core.DynamicThreadPool orderPool;
+    @DynamicThreadPool(name = "userPool",corePoolSize = 5,maximumPoolSize = 10,queueCapacity = 20)
+    private com.dtp.starter.core.DynamicThreadPool userPool;
 
 
     public static void main(String[] args) throws InterruptedException {
@@ -22,13 +22,13 @@ public class Example2 {
 
     public void run() throws InterruptedException {
         //创建定时任务监控器，每2s输出一次报告
-        ScheduledMonitor monitor = new ScheduledMonitor(orderPool,2);
+        ScheduledMonitor monitor = new ScheduledMonitor(userPool,2);
         monitor.start();
 
         //提交任务
         for(int i=0;i<20;i++){
             int taskId=i;
-            orderPool.execute(()->{
+            userPool.execute(()->{
                 System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + " 执行任务：" + taskId);
                 try {
                     Thread.sleep(500);
@@ -43,7 +43,7 @@ public class Example2 {
         monitor.stop();
 
         System.out.println("\n=== 最终状态 ===");
-        System.out.println(orderPool.getStats());
+        System.out.println(userPool.getStats());
     }
 
 }
