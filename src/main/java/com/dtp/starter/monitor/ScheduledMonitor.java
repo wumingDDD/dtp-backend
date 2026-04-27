@@ -1,6 +1,7 @@
 package com.dtp.starter.monitor;
 
 import com.dtp.starter.core.DynamicThreadPool;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -10,6 +11,7 @@ import java.util.concurrent.TimeUnit;
  * 定时监控器
  * 定期输出线程池状态到控制台
  */
+@Slf4j
 public class ScheduledMonitor {
     /**
      * 监控任务执行器
@@ -45,7 +47,7 @@ public class ScheduledMonitor {
         //创建定时任务，每隔一段时间执行一次监控输出
         scheduler.scheduleAtFixedRate(() -> {
             System.out.println(monitor.getReport());
-            System.out.println("---");
+            log.info("---");
         }, 0, interval, TimeUnit.SECONDS);
     }
 

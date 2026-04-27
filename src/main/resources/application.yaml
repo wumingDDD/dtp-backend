@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: dtp-backend
+
+#nacos 配置
+nacos:
+  server-addr: 45.192.106.91:8848
+  data-id: dtp.json
+  group: Dtp
+  timeout: 30
+
+server:
+  port: 8080
