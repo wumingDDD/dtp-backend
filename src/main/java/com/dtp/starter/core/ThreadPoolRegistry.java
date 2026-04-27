@@ -48,6 +48,27 @@ public class ThreadPoolRegistry {
      */
     public void shutdownAll() {
         pools.values().forEach(DynamicThreadPool::shutdown);
+        pools.clear();
     }
+
+    /**
+     * 平滑关闭线程池
+     */
+    public void shutdownOne(DynamicThreadPool pool){
+        String name=pool.getName();
+        pool.shutdown();
+        pools.remove(name);
+    }
+
+    /**
+     * 立即关闭线程池
+     */
+    public void shutdownNowOne(DynamicThreadPool pool){
+        String name=pool.getName();
+        pool.shutdownNow();
+        pools.remove(name);
+    }
+
+
 }
 

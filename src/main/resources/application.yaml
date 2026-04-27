@@ -7,7 +7,7 @@ nacos:
   server-addr: 45.192.106.91:8848
   data-id: dtp.json
   group: Dtp
-  timeout: 30
+  timeout: 300000
 
 server:
   port: 8080

@@ -1,5 +1,7 @@
 package com.dtp.starter.core;
 
+import lombok.Getter;
+
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -8,7 +10,9 @@ import java.util.concurrent.atomic.AtomicLong;
  */
 public class DynamicThreadPool {
     private final ThreadPoolExecutor executor;
+    @Getter
     private final String name;
+    //累计提交数：只增不减，记录历史总共提交了多少任务
     private final AtomicLong taskCount = new AtomicLong(0);
     private final AtomicLong totalExecuteTime = new AtomicLong(0);
 
@@ -27,6 +31,7 @@ public class DynamicThreadPool {
 
     /**
      * 动态线程池执行任务方法
+     *
      * @param task 任务
      */
     public void execute(Runnable task) {
@@ -45,9 +50,10 @@ public class DynamicThreadPool {
 
     /**
      * 动态线程池提交任务方法
+     *
      * @param task 任务
+     * @param <T>  范形
      * @return 带返回值的Future
-     * @param <T> 范形
      */
     public <T> Future<T> submit(Callable<T> task) {
         taskCount.incrementAndGet();
@@ -56,6 +62,7 @@ public class DynamicThreadPool {
 
     /**
      * 核心线程数setter
+     *
      * @param corePoolSize 核心线程数
      */
     public void setCorePoolSize(int corePoolSize) {
@@ -64,14 +71,17 @@ public class DynamicThreadPool {
 
     /**
      * 最大线程数setter
+     *
      * @param maximumPoolSize 最大线程数
      */
     public void setMaximumPoolSize(int maximumPoolSize) {
         executor.setMaximumPoolSize(maximumPoolSize);
     }
 
+
     /**
      * 核心线程数getter
+     *
      * @return 核心线程数
      */
     public int getCorePoolSize() {
@@ -80,6 +90,7 @@ public class DynamicThreadPool {
 
     /**
      * 最大线程数getter
+     *
      * @return 最大线程数
      */
     public int getMaximumPoolSize() {
@@ -89,6 +100,7 @@ public class DynamicThreadPool {
 
     /**
      * 获取活跃线程数（正在执行任务的线程）
+     *
      * @return 活跃线程数
      */
     public int getActiveCount() {
@@ -97,6 +109,7 @@ public class DynamicThreadPool {
 
     /**
      * 当前任务队列大小
+     *
      * @return 当前任务队列大小
      */
     public int getQueueSize() {
@@ -105,6 +118,7 @@ public class DynamicThreadPool {
 
     /**
      * 剩余任务队列容量
+     *
      * @return 任务队列剩余容量
      */
     public int getQueueCapacity() {
@@ -113,6 +127,7 @@ public class DynamicThreadPool {
 
     /**
      * 获取任务总数量
+     *
      * @return 任务总数量
      */
     public long getTaskCount() {
@@ -121,6 +136,7 @@ public class DynamicThreadPool {
 
     /**
      * 打印状态信息
+     *
      * @return 状态信息
      */
     public String getStats() {
@@ -137,12 +153,30 @@ public class DynamicThreadPool {
     }
 
     /**
-     *  - 停止接收新任务
-     *  - 已提交的任务继续执行完毕
-     *  - 阻塞的任务会继续执行
+     * - 停止接收新任务
+     * - 已提交的任务继续执行完毕
+     * - 阻塞的任务会继续执行
      */
     public void shutdown() {
         executor.shutdown();
+    }
+
+    /**
+     * 暴力关闭
+     */
+    public void shutdownNow() {
+        executor.shutdownNow();
+    }
+
+    /**
+     * 等待任务完成或者超市
+     * @param time 等待时间
+     * @param unit 时间单位
+     * @return 完成true 超市false
+     * @throws InterruptedException 中断异常
+     */
+    public boolean awaitTermination(long time ,TimeUnit unit) throws InterruptedException {
+       return executor.awaitTermination(time,unit);
     }
 
 }

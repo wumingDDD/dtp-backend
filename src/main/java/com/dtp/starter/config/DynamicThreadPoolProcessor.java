@@ -2,9 +2,10 @@ package com.dtp.starter.config;
 
 import com.dtp.starter.annotation.DynamicThreadPool;
 import com.dtp.starter.core.ThreadPoolRegistry;
-import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
+import org.springframework.context.event.ContextRefreshedEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
@@ -21,7 +22,7 @@ public class DynamicThreadPoolProcessor {
     @Autowired
     private ThreadPoolRegistry registry;
 
-    @PostConstruct
+    @EventListener(ContextRefreshedEvent.class)
     public void process() {
         //扫描所有的bean
         Map<String, Object> beans = context.getBeansWithAnnotation(Component.class);
