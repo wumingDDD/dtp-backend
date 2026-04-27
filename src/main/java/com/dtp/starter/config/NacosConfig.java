@@ -4,10 +4,10 @@ import com.alibaba.nacos.api.NacosFactory;
 import com.alibaba.nacos.api.config.ConfigService;
 import com.alibaba.nacos.api.config.listener.Listener;
 import com.alibaba.nacos.api.exception.NacosException;
-import com.dtp.starter.core.DynamicThreadPool;
 import com.dtp.starter.core.ThreadPoolRegistry;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.event.ContextRefreshedEvent;
@@ -18,6 +18,7 @@ import java.util.Properties;
 import java.util.concurrent.Executor;
 
 @Component
+@Slf4j
 public class NacosConfig {
 
     @Value("${nacos.server-addr}")
@@ -37,10 +38,10 @@ public class NacosConfig {
 
     @EventListener(ContextRefreshedEvent.class)
     public void init() throws NacosException {
-        System.out.println("========== Nacos 配置监听启动 ==========");
-        System.out.println("服务器地址: " + nacosAddr);
-        System.out.println("配置 DataId: " + dataId);
-        System.out.println("配置 Group: " + group);
+        log.info("========== Nacos 配置监听启动 ==========");
+        log.info("服务器地址: {}" , nacosAddr);
+        log.info("配置 DataId: {}" , dataId);
+        log.info("配置 Group: {}" , group);
 
         Properties properties = new Properties();
         properties.put("serverAddr", nacosAddr);
@@ -50,10 +51,10 @@ public class NacosConfig {
         // 首次加载配置
         String config = configService.getConfig(dataId, group, timeout);
         if (config != null && !config.isEmpty()) {
-            System.out.println("========== 首次加载 Nacos 配置 ==========");
+            log.info("========== 首次加载 Nacos 配置 ==========");
             updateThreadPool(config);
         } else {
-            System.out.println("Nacos 首次配置为空，使用代码中的默认值");
+            log.info("Nacos 首次配置为空，使用代码中的默认值");
         }
 
         // 添加监听器，配置变化时自动更新
@@ -65,12 +66,12 @@ public class NacosConfig {
 
             @Override
             public void receiveConfigInfo(String configInfo) {
-                System.out.println("========== 收到 Nacos 配置变更 ==========");
+                log.info("========== 收到 Nacos 配置变更 ==========");
                 updateThreadPool(configInfo);
             }
         });
 
-        System.out.println("========== Nacos 配置监听已启动 ==========");
+        log.info("========== Nacos 配置监听已启动 ==========");
     }
 
     private void updateThreadPool(String config) {
@@ -80,7 +81,7 @@ public class NacosConfig {
             registry.getAll().forEach((name, pool) -> {
                 JsonNode poolConfig = root.get(name);
                 if (poolConfig != null) {
-                    System.out.println("开始更新线程池 [" + name + "]: " + pool.getStats());
+                    log.info("开始更新线程池 [{}]: {}" ,name, pool.getStats());
 
                     int newCore = pool.getCorePoolSize();
                     int newMax = pool.getMaximumPoolSize();
@@ -96,16 +97,16 @@ public class NacosConfig {
                     if (newCore <= newMax) {
                         pool.setMaximumPoolSize(newMax);
                         pool.setCorePoolSize(newCore);
-                        System.out.println("线程池 [" + name + "] 更新后: " + pool.getStats());
+                        log.info("线程池 [{}] 更新后: {}" ,name, pool.getStats());
                     } else {
-                        System.out.println("  -> 配置不合理: core(" + newCore + ") > max(" + newMax + ")，跳过");
+                        log.debug("  -> 配置不合理: core({}) > max({})，跳过",newCore,newMax);
                     }
                 } else {
-                    System.out.println("Nacos 配置中未找到线程池 [" + name + "]，跳过");
+                    log.debug("Nacos 配置中未找到线程池 [{}]，跳过",name);
                 }
             });
         } catch (Exception e) {
-            System.err.println("解析配置失败: " + e.getMessage());
+            log.error("解析配置失败: {}" ,e.getMessage());
         }
     }
 }
