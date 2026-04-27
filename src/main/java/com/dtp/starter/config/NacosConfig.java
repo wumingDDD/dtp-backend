@@ -4,6 +4,7 @@ import com.alibaba.nacos.api.NacosFactory;
 import com.alibaba.nacos.api.config.ConfigService;
 import com.alibaba.nacos.api.config.listener.Listener;
 import com.alibaba.nacos.api.exception.NacosException;
+import com.dtp.starter.common.SystemConstants;
 import com.dtp.starter.core.ThreadPoolRegistry;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -86,11 +87,11 @@ public class NacosConfig {
                     int newCore = pool.getCorePoolSize();
                     int newMax = pool.getMaximumPoolSize();
 
-                    if (poolConfig.has("corePoolSize")) {
-                        newCore = poolConfig.get("corePoolSize").asInt();
+                    if (poolConfig.has(SystemConstants.CORE_POOL_SIZE)) {
+                        newCore = poolConfig.get(SystemConstants.CORE_POOL_SIZE).asInt();
                     }
-                    if (poolConfig.has("maximumPoolSize")) {
-                        newMax = poolConfig.get("maximumPoolSize").asInt();
+                    if (poolConfig.has(SystemConstants.MAXIMUM_POOL_SIZE)) {
+                        newMax = poolConfig.get(SystemConstants.MAXIMUM_POOL_SIZE).asInt();
                     }
 
                     // 校验：core <= max
