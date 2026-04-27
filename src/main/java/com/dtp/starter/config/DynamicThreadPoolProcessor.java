@@ -8,6 +8,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
+import java.util.Map;
 
 
 /**
@@ -22,12 +23,11 @@ public class DynamicThreadPoolProcessor {
 
     @PostConstruct
     public void process() {
-        //根据注解获取bean名称
-        String[] beanNames = context.getBeanNamesForAnnotation(DynamicThreadPool.class);
-
-        for (String beanName : beanNames) {
+        //扫描所有的bean
+        Map<String, Object> beans = context.getBeansWithAnnotation(Component.class);
+        for (Map.Entry<String,Object> entry : beans.entrySet()) {
             //通过名称获取bean
-            Object bean = context.getBean(beanName);
+            Object bean = entry.getValue();
             //获取bean的反射
             Class<?> clazz = bean.getClass();
             //获取所有字段，判断是否有@DynamicThreadPool注解

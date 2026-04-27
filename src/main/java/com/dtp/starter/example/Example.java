@@ -5,7 +5,7 @@ import com.dtp.starter.core.ThreadPoolRegistry;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 /**
- * 演示是例
+ * 演示是例，直接使用动态线程池
  */
 public class Example {
 
