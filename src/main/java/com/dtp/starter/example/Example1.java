@@ -21,7 +21,7 @@ public class Example1 {
     private com.dtp.starter.core.DynamicThreadPool paymentPool;
 
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         System.out.println("=== 注解方式使用动态线程池 ===\n");
         AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext("com.dtp.starter");
         Example1 bean = context.getBean(Example1.class);
@@ -29,22 +29,36 @@ public class Example1 {
         context.close();
     }
 
-    public void run() {
-        for (int i = 0; i < 10; i++) {
+    public void run() throws InterruptedException {
+        int count = 10000;
+        for (int i = 0; i < count; i++) {
             int taskId = i;
             orderPool.execute(() -> {
-                System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "开始执行任务：" + taskId);
-                System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "执行任务中...：" + taskId);
-                System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "任务执行完：" + taskId);
+                try {
+                    Thread.sleep(1000);
+                    System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "开始执行任务：" + taskId);
+                    System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "执行任务中...：" + taskId);
+                    System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "任务执行完：" + taskId);
+
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
             });
         }
 
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < count; i++) {
             int taskId = i;
+            Thread.sleep(1000);
             paymentPool.execute(() -> {
-                System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "开始执行任务：" + taskId);
-                System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "执行任务中...：" + taskId);
-                System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "任务执行完：" + taskId);
+                try {
+                    Thread.sleep(1000);
+                    System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "开始执行任务：" + taskId);
+                    System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "执行任务中...：" + taskId);
+                    System.out.println(LocalDate.now() + ":" + Thread.currentThread().getName() + "任务执行完：" + taskId);
+
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
             });
         }
 

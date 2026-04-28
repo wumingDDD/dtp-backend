@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 线程池注册管理器，用于管理和存储多个线程池
  */
 public class ThreadPoolRegistry {
-    private final Map<String, DynamicThreadPool> pools = new ConcurrentHashMap<String, DynamicThreadPool>();
+    private final Map<String, DynamicThreadPool> pools = new ConcurrentHashMap<>();
 
     /**
      * 动态线程池注册函数
@@ -32,6 +32,10 @@ public class ThreadPoolRegistry {
      */
     public DynamicThreadPool get(String name) {
         return pools.get(name);
+    }
+
+    public DynamicThreadPool remove(String name) {
+        return pools.remove(name);
     }
 
     /**
