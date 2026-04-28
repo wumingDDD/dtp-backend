@@ -3,10 +3,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.dtp.backend</groupId>
-    <artifactId>dty-backend</artifactId>
+    <artifactId>dtp-backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>dty-backend</name>
-    <description>dty-backend</description>
+    <name>dtp-backend</name>
+    <description>dtp-backend</description>
     <properties>
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
